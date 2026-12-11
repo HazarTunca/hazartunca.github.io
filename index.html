@@ -60,7 +60,7 @@
 <h2>Games</h2>
 <ul class="games">
 <li class="game">
-<a class="game-icon" href="https://play.google.com/store/apps/details?id=com.betregames.grandescape" target="_blank" rel="noopener" aria-label="Grand Car Escape on Google Play">
+<a class="game-icon" href="https://play.google.com/store/apps/details?id=com.betregames.grandescape" data-ios-href="https://apps.apple.com/app/id6826644791" target="_blank" rel="noopener" aria-label="Grand Car Escape on Google Play">
 <picture>
 <source srcset="/assets/games/grand-car-escape.webp" type="image/webp">
 <img src="/assets/games/grand-car-escape.jpg" alt="" width="256" height="256" loading="lazy">
@@ -101,5 +101,14 @@
 <footer class="site-footer">
 <div class="wrap"><p><img src="/assets/logo.svg" alt="" width="673" height="812">© 2026 Betre Games</p><a href="/privacy-policy/">Privacy Policy</a></div>
 </footer>
+<script>
+// Send iPhone/iPad visitors to the App Store; everyone else keeps the Google Play link.
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+document.querySelectorAll("a[data-ios-href]").forEach(function (a) {
+a.href = a.dataset.iosHref;
+a.setAttribute("aria-label", a.getAttribute("aria-label").replace("Google Play", "the App Store"));
+});
+}
+</script>
 </body>
 </html>
